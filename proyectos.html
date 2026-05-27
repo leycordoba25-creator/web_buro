@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyectos — BÜRO ADC | Portafolio de arquitectura, diseño y construcción</title>
+  <meta name="description" content="Portafolio de BÜRO ADC: proyectos corporativos, oficinas, espacios comerciales, restaurantes y más. Evidencia de diseño, funcionalidad y ejecución integral.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .proyectos-masonry {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .proyecto-full {
+      background: var(--c-white);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      border: 1px solid var(--c-gray-lt);
+      transition: all var(--t);
+      display: block;
+    }
+    .proyecto-full:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--s-lg);
+    }
+    .proyecto-full--featured {
+      grid-column: span 2;
+    }
+    .proyecto-full__img {
+      overflow: hidden;
+      aspect-ratio: 16/9;
+    }
+    .proyecto-full--featured .proyecto-full__img { aspect-ratio: 16/8; }
+    .proyecto-full__img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .55s ease;
+    }
+    .proyecto-full:hover .proyecto-full__img img { transform: scale(1.05); }
+    .proyecto-full__body { padding: 24px; }
+    .proyecto-full__tags {
+      display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px;
+    }
+    .proyecto-full__tag {
+      font-size: .72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--c-teal-dk);
+      background: var(--c-teal-lt);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .proyecto-full h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .proyecto-full__desc { font-size: .88rem; color: var(--c-text-lt); margin-bottom: 16px; }
+    .proyecto-full__footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 24px;
+      background: var(--c-light);
+      border-top: 1px solid var(--c-gray-lt);
+      font-size: .82rem;
+      color: var(--c-gray);
+    }
+    .proyecto-full__meta { display: flex; gap: 16px; }
+    .proyecto-full__meta span { display: flex; align-items: center; gap: 4px; }
+    .proyecto-full__meta i { color: var(--c-teal); }
+    .proyecto-full__cta {
+      font-size: .82rem; font-weight: 600; color: var(--c-teal);
+      display: flex; align-items: center; gap: 4px;
+    }
+    @media (max-width: 900px) {
+      .proyectos-masonry { grid-template-columns: 1fr 1fr; }
+      .proyecto-full--featured { grid-column: span 2; }
+    }
+    @media (max-width: 600px) {
+      .proyectos-masonry { grid-template-columns: 1fr; }
+      .proyecto-full--featured { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav scrolled" id="mainNav">
+  <div class="container">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <div class="nav__logo-mark">B</div>
+        <div class="nav__logo-text">
+          <span class="nav__logo-name">BÜRO ADC</span>
+          <span class="nav__logo-tagline">Arquitectura · Diseño · Construcción</span>
+        </div>
+      </a>
+      <div class="nav__links">
+        <a href="soluciones.html" class="nav__link">Soluciones</a>
+        <div class="nav__dropdown">
+          <a href="productos.html" class="nav__link">Productos <i class="fa-solid fa-chevron-down" style="font-size:.7rem"></i></a>
+          <div class="nav__dropdown-menu">
+            <a href="productos.html#acabados" class="nav__dropdown-item"><i class="fa-solid fa-layer-group"></i> Acabados Arquitectónicos</a>
+            <a href="productos.html#iluminacion" class="nav__dropdown-item"><i class="fa-solid fa-lightbulb"></i> Iluminación</a>
+            <a href="productos.html#sillas" class="nav__dropdown-item"><i class="fa-solid fa-chair"></i> Sillas y Mobiliario Oficina</a>
+            <a href="productos.html#sofas" class="nav__dropdown-item"><i class="fa-solid fa-couch"></i> Sofás y Muebles Hogar</a>
+            <a href="productos.html#tecnologia" class="nav__dropdown-item"><i class="fa-solid fa-display"></i> Tecnología</a>
+          </div>
+        </div>
+        <a href="proyectos.html" class="nav__link active">Proyectos</a>
+        <a href="nosotros.html" class="nav__link">Nosotros</a>
+      </div>
+      <a href="contacto.html" class="btn btn-primary nav__cta btn-sm">Solicitar asesoría →</a>
+      <button class="nav__hamburger" id="navHamburger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<div class="nav__mobile" id="navMobile">
+  <a href="soluciones.html" class="nav__mobile-link">Soluciones integrales</a>
+  <a href="productos.html" class="nav__mobile-link">Todos los productos</a>
+  <a href="proyectos.html" class="nav__mobile-link">Proyectos</a>
+  <a href="nosotros.html" class="nav__mobile-link">Nosotros</a>
+  <a href="contacto.html" class="nav__mobile-cta">Solicitar asesoría →</a>
+</div>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1568992688065-536aad8a12f6?w=1920&q=80" alt="" aria-hidden="true" fetchpriority="high">
+    <div class="hero-bg-overlay"></div>
+  </div>
+  <div class="container" style="width:100%">
+    <div class="page-hero__inner">
+      <div class="page-hero__content">
+        <span class="hero__eyebrow">Portafolio</span>
+        <h1>Proyectos que reflejan diseño, funcionalidad y ejecución integral</h1>
+        <p>Cada proyecto en BÜRO ADC es evidencia de nuestro proceso: consultoría, diseño, ejecución y entrega de espacios que funcionan, comunican e inspiran.</p>
+      </div>
+      <div class="page-hero__glass">
+        <div class="page-hero__glass-item"><i class="fa-solid fa-building"></i> Oficinas corporativas</div>
+        <div class="page-hero__glass-item"><i class="fa-solid fa-shop"></i> Espacios comerciales</div>
+        <div class="page-hero__glass-item"><i class="fa-solid fa-utensils"></i> Restaurantes</div>
+        <div class="page-hero__glass-item"><i class="fa-solid fa-house-chimney"></i> Residencial</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTAFOLIO -->
+<section class="section">
+  <div class="container">
+    <div class="filtros">
+      <button class="filtro-btn active" data-filter="all">Todos los proyectos</button>
+      <button class="filtro-btn" data-filter="oficinas">Oficinas corporativas</button>
+      <button class="filtro-btn" data-filter="comercial">Espacios comerciales</button>
+      <button class="filtro-btn" data-filter="gastro">Gastronomía</button>
+      <button class="filtro-btn" data-filter="residencial">Residencial</button>
+    </div>
+
+    <div class="proyectos-masonry">
+
+      <!-- Proyecto 1 — FEATURED -->
+      <div class="proyecto-full proyecto-full--featured" data-type="oficinas">
+        <div class="proyecto-full__img">
+          <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1200&q=80" alt="León Aguilera Constructora">
+        </div>
+        <div class="proyecto-full__body">
+          <div class="proyecto-full__tags">
+            <span class="proyecto-full__tag">Oficinas corporativas</span>
+            <span class="proyecto-full__tag">Diseño</span>
+            <span class="proyecto-full__tag">Adecuación</span>
+          </div>
+          <h3>León Aguilera Constructora</h3>
+          <p class="proyecto-full__desc">Diseño, adecuación y ejecución de las oficinas principales y áreas comunes del centro de negocios. Proyecto de alto estándar con integración de mobiliario, acabados e iluminación.</p>
+        </div>
+        <div class="proyecto-full__footer">
+          <div class="proyecto-full__meta">
+            <span><i class="fa-solid fa-ruler-combined"></i> 360 m²</span>
+            <span><i class="fa-regular fa-calendar"></i> 2017</span>
+            <span><i class="fa-solid fa-location-dot"></i> Bogotá</span>
+          </div>
+          <span class="proyecto-full__cta">Proyecto similar <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <!-- Proyecto 2 -->
+      <div class="proyecto-full" data-type="oficinas">
+        <div class="proyecto-full__img">
+          <img src="https://images.unsplash.com/photo-1568992688065-536aad8a12f6?w=800&q=80" alt="Eurociencia">
+        </div>
+        <div class="proyecto-full__body">
+          <div class="proyecto-full__tags">
+            <span class="proyecto-full__tag">Espacio corporativo</span>
+            <span class="proyecto-full__tag">Sector salud</span>
+          </div>
+          <h3>Eurociencia</h3>
+          <p class="proyecto-full__desc">Diseño y adecuación de espacio corporativo para empresa del sector salud y ciencia. Funcionalidad técnica con acabados profesionales.</p>
+        </div>
+        <div class="proyecto-full__footer">
+          <div class="proyecto-full__meta">
+            <span><i class="fa-solid fa-ruler-combined"></i> 280 m²</span>
+            <span><i class="fa-regular fa-calendar"></i> 2017</span>
+          </div>
+          <span class="proyecto-full__cta">Proyecto similar <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <!-- Proyecto 3 -->
+      <div class="proyecto-full" data-type="oficinas">
+        <div class="proyecto-full__img">
+          <img src="https://images.unsplash.com/photo-1556909212-d5b604d0c90d?w=800&q=80" alt="Llorente & Cuenca">
+        </div>
+        <div class="proyecto-full__body">
+          <div class="proyecto-full__tags">
+            <span class="proyecto-full__tag">Oficinas corporativas</span>
+            <span class="proyecto-full__tag">Gran escala</span>
+          </div>
+          <h3>Llorente &amp; Cuenca</h3>
+          <p class="proyecto-full__desc">Adecuación de espacio corporativo de gran escala para firma de comunicaciones. Diseño sofisticado y funcional para equipos de alto rendimiento.</p>
+        </div>
+        <div class="proyecto-full__footer">
+          <div class="proyecto-full__meta">
+            <span><i class="fa-solid fa-ruler-combined"></i> 500 m²</span>
+            <span><i class="fa-regular fa-calendar"></i> 2016</span>
+          </div>
+          <span class="proyecto-full__cta">Proyecto similar <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <!-- Proyecto 4 — FEATURED -->
+      <div class="proyecto-full proyecto-full--featured" data-type="gastro">
+        <div class="proyecto-full__img">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=80" alt="Pancho El Mexicano">
+        </div>
+        <div class="proyecto-full__body">
+          <div class="proyecto-full__tags">
+            <span class="proyecto-full__tag">Gastronomía</span>
+            <span class="proyecto-full__tag">Gran formato</span>
+            <span class="proyecto-full__tag">Diseño + Construcción</span>
+          </div>
+          <h3>Pancho El Mexicano — Cajicá</h3>
+          <p class="proyecto-full__desc">Diseño arquitectónico y construcción completa de restaurante de gran formato. El proyecto más grande del portafolio gastronómico, con atención al detalle en cada área del espacio.</p>
+        </div>
+        <div class="proyecto-full__footer">
+          <div class="proyecto-full__meta">
+            <span><i class="fa-solid fa-ruler-combined"></i> 3.200 m²</span>
+            <span><i class="fa-regular fa-calendar"></i> 2019</span>
+            <span><i class="fa-solid fa-location-dot"></i> Cajicá</span>
+          </div>
+          <span class="proyecto-full__cta">Proyecto similar <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <!-- Proyecto 5 -->
+      <div class="proyecto-full" data-type="gastro">
+        <div class="proyecto-full__img">
+          <img src="https://images.unsplash.com/photo-1559329007-40df8a9345d8?w=800&q=80" alt="Origen Bistro">
+        </div>
+        <div class="proyecto-full__body">
+          <div class="proyecto-full__tags">
+            <span class="proyecto-full__tag">Gastronomía</span>
+            <span class="proyecto-full__tag">Diseño</span>
+          </div>
+          <h3>Origen Bistro</h3>
+          <p class="proyecto-full__desc">Diseño y construcción de espacio gastronómico contemporáneo con concepto de cocina abierta y ambientes diferenciados.</p>
+        </div>
+        <div class="proyecto-full__footer">
+          <div class="proyecto-full__meta">
+            <span><i class="fa-solid fa-ruler-combined"></i> 500 m²</span>
+            <span><i class="fa-regular fa-calendar"></i> 2018</span>
+          </div>
+          <span class="proyecto-full__cta">Proyecto similar <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <!-- Proyecto 6 -->
+      <div class="proyecto-full" data-type="oficinas">
+        <div class="proyecto-full__img">
+          <img src="https://images.unsplash.com/photo-1497366754035-f200968a7db3?w=800&q=80" alt="BioMarin">
+        </div>
+        <div class="proyecto-full__body">
+          <div class="proyecto-full__tags">
+            <span class="proyecto-full__tag">Multinacional</span>
+            <span class="proyecto-full__tag">Biotecnología</span>
+          </div>
+          <h3>BioMarin</h3>
+          <p class="proyecto-full__desc">Diseño y adecuación de sala corporativa para empresa farmacéutica multinacional. Estándares internacionales con criterio local.</p>
+        </div>
+        <div class="proyecto-full__footer">
+          <div class="proyecto-full__meta">
+            <span><i class="fa-solid fa-ruler-combined"></i> 140 m²</span>
+            <span><i class="fa-regular fa-calendar"></i> 2016</span>
+          </div>
+          <span class="proyecto-full__cta">Proyecto similar <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <!-- Proyecto 7 -->
+      <div class="proyecto-full" data-type="comercial">
+        <div class="proyecto-full__img">
+          <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80" alt="Zeven">
+        </div>
+        <div class="proyecto-full__body">
+          <div class="proyecto-full__tags">
+            <span class="proyecto-full__tag">Comercial</span>
+            <span class="proyecto-full__tag">Identidad de marca</span>
+          </div>
+          <h3>Zeven</h3>
+          <p class="proyecto-full__desc">Diseño de espacio corporativo y comercial con fuerte identidad visual de marca. Integración de color, mobiliario y acabados en un concepto coherente.</p>
+        </div>
+        <div class="proyecto-full__footer">
+          <div class="proyecto-full__meta">
+            <span><i class="fa-solid fa-ruler-combined"></i> 300 m²</span>
+            <span><i class="fa-regular fa-calendar"></i> 2018</span>
+          </div>
+          <span class="proyecto-full__cta">Proyecto similar <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <!-- Proyecto 8 -->
+      <div class="proyecto-full" data-type="residencial">
+        <div class="proyecto-full__img">
+          <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=800&q=80" alt="Casa Familia Ávila">
+        </div>
+        <div class="proyecto-full__body">
+          <div class="proyecto-full__tags">
+            <span class="proyecto-full__tag">Residencial</span>
+            <span class="proyecto-full__tag">Arquitectura</span>
+          </div>
+          <h3>Casa Familia Ávila</h3>
+          <p class="proyecto-full__desc">Proyecto residencial que evidencia la capacidad arquitectónica de la firma más allá del ámbito corporativo. Diseño funcional y estético para una familia.</p>
+        </div>
+        <div class="proyecto-full__footer">
+          <div class="proyecto-full__meta">
+            <span><i class="fa-solid fa-ruler-combined"></i> Residencial</span>
+          </div>
+          <span class="proyecto-full__cta">Proyecto similar <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-section__bg">
+    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&q=80" alt="">
+    <div class="cta-section__overlay"></div>
+  </div>
+  <div class="container">
+    <div class="cta-section__inner">
+      <span class="section__eyebrow" style="color:var(--c-teal)">¿Te identificas con algún proyecto?</span>
+      <h2>¿Quieres transformar un espacio similar?</h2>
+      <p>Cuéntanos sobre tu proyecto. Nuestro equipo analiza tu necesidad y te presenta una propuesta a la medida.</p>
+      <div class="cta-btns">
+        <a href="contacto.html" class="btn btn-primary btn-lg">Hablar sobre mi proyecto →</a>
+        <a href="soluciones.html" class="btn btn-ghost btn-lg">Ver nuestros servicios</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="index.html" class="nav__logo" style="margin-bottom:16px;display:inline-flex">
+          <div class="nav__logo-mark">B</div>
+          <div class="nav__logo-text">
+            <span class="nav__logo-name">BÜRO ADC</span>
+            <span class="nav__logo-tagline">Arquitectura · Diseño · Construcción</span>
+          </div>
+        </a>
+        <p class="footer__desc">Firma boutique de arquitectura, diseño y construcción especializada en transformar espacios corporativos y comerciales en Colombia.</p>
+        <div class="footer__social">
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__title">Menú</div>
+        <div class="footer__links">
+          <a href="soluciones.html">Soluciones integrales</a>
+          <a href="productos.html">Todos los productos</a>
+          <a href="proyectos.html">Proyectos</a>
+          <a href="nosotros.html">Sobre BÜRO ADC</a>
+          <a href="contacto.html">Contacto</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__title">Proyectos por tipo</div>
+        <div class="footer__links">
+          <a href="proyectos.html">Oficinas corporativas</a>
+          <a href="proyectos.html">Espacios comerciales</a>
+          <a href="proyectos.html">Restaurantes</a>
+          <a href="proyectos.html">Proyectos residenciales</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__title">Contacto</div>
+        <div class="footer__contact-item"><i class="fa-solid fa-location-dot"></i><span>Bogotá, Colombia</span></div>
+        <div class="footer__contact-item"><i class="fa-brands fa-whatsapp"></i><span>+57 300 000 0000</span></div>
+        <div class="footer__contact-item"><i class="fa-solid fa-envelope"></i><span>info@buroadc.com</span></div>
+        <div style="margin-top:16px"><a href="contacto.html" class="btn btn-primary btn-sm">Solicitar asesoría →</a></div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 ADC Arquitectura Diseño y Construcciones S.A.S. — BÜRO ADC.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="wa-float">
+  <span class="wa-float__label">¡Hablemos!</span>
+  <a href="https://wa.me/573000000000" target="_blank" rel="noopener" class="wa-float__btn" aria-label="WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+</div>
+
+<script>
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 40); }, { passive: true });
+const hamburger = document.getElementById('navHamburger');
+const mobileNav = document.getElementById('navMobile');
+hamburger.addEventListener('click', () => {
+  mobileNav.classList.toggle('open');
+  document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+});
+
+document.querySelectorAll('.filtro-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('[data-type]').forEach(card => {
+      card.style.display = (filter === 'all' || card.dataset.type === filter) ? '' : 'none';
+    });
+  });
+});
+</script>
+</body>
+</html>

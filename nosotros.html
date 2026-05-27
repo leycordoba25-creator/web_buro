@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nosotros — BÜRO ADC | Firma boutique de arquitectura y diseño</title>
+  <meta name="description" content="Conoce a BÜRO ADC: una firma boutique de arquitectura, diseño y construcción con más de 10 años transformando espacios corporativos y comerciales en Colombia.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .equipo-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 24px;
+    }
+    .equipo-card {
+      background: var(--c-white);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      border: 1px solid var(--c-gray-lt);
+      text-align: center;
+    }
+    .equipo-card__img {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+    }
+    .equipo-card__img img { width:100%;height:100%;object-fit:cover; }
+    .equipo-card__body { padding: 20px; }
+    .equipo-card h4 { font-size: 1rem; margin-bottom: 4px; }
+    .equipo-card__role { font-size:.82rem;color:var(--c-teal-dk);font-weight:600;margin-bottom:8px; }
+    .equipo-card p { font-size:.82rem;color:var(--c-gray); }
+    .timeline {
+      position: relative;
+      padding-left: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .timeline::before {
+      content:'';
+      position:absolute;
+      left:16px; top:0; bottom:0;
+      width:2px;
+      background:linear-gradient(180deg,var(--c-teal),var(--c-teal-lt));
+    }
+    .timeline-item {
+      position: relative;
+      padding: 0 0 40px 32px;
+    }
+    .timeline-item::before {
+      content:'';
+      position:absolute;
+      left:-4px; top:4px;
+      width:12px; height:12px;
+      background:var(--c-teal);
+      border-radius:50%;
+      border:2px solid var(--c-white);
+      box-shadow:0 0 0 2px var(--c-teal);
+    }
+    .timeline-item__year {
+      font-size:.78rem;font-weight:700;
+      text-transform:uppercase;letter-spacing:.1em;
+      color:var(--c-teal);
+      margin-bottom:6px;
+    }
+    .timeline-item h4 { margin-bottom:6px;font-size:1rem; }
+    .timeline-item p { font-size:.88rem; }
+    @media(max-width:900px){
+      .equipo-grid{grid-template-columns:1fr 1fr;}
+    }
+    @media(max-width:600px){
+      .equipo-grid{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav scrolled" id="mainNav">
+  <div class="container">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <div class="nav__logo-mark">B</div>
+        <div class="nav__logo-text">
+          <span class="nav__logo-name">BÜRO ADC</span>
+          <span class="nav__logo-tagline">Arquitectura · Diseño · Construcción</span>
+        </div>
+      </a>
+      <div class="nav__links">
+        <a href="soluciones.html" class="nav__link">Soluciones</a>
+        <div class="nav__dropdown">
+          <a href="productos.html" class="nav__link">Productos <i class="fa-solid fa-chevron-down" style="font-size:.7rem"></i></a>
+          <div class="nav__dropdown-menu">
+            <a href="productos.html#acabados" class="nav__dropdown-item"><i class="fa-solid fa-layer-group"></i> Acabados Arquitectónicos</a>
+            <a href="productos.html#iluminacion" class="nav__dropdown-item"><i class="fa-solid fa-lightbulb"></i> Iluminación</a>
+            <a href="productos.html#sillas" class="nav__dropdown-item"><i class="fa-solid fa-chair"></i> Sillas y Mobiliario Oficina</a>
+            <a href="productos.html#sofas" class="nav__dropdown-item"><i class="fa-solid fa-couch"></i> Sofás y Muebles Hogar</a>
+            <a href="productos.html#tecnologia" class="nav__dropdown-item"><i class="fa-solid fa-display"></i> Tecnología</a>
+          </div>
+        </div>
+        <a href="proyectos.html" class="nav__link">Proyectos</a>
+        <a href="nosotros.html" class="nav__link active">Nosotros</a>
+      </div>
+      <a href="contacto.html" class="btn btn-primary nav__cta btn-sm">Solicitar asesoría →</a>
+      <button class="nav__hamburger" id="navHamburger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<div class="nav__mobile" id="navMobile">
+  <a href="soluciones.html" class="nav__mobile-link">Soluciones integrales</a>
+  <a href="productos.html" class="nav__mobile-link">Todos los productos</a>
+  <a href="proyectos.html" class="nav__mobile-link">Proyectos</a>
+  <a href="nosotros.html" class="nav__mobile-link">Nosotros</a>
+  <a href="contacto.html" class="nav__mobile-cta">Solicitar asesoría →</a>
+</div>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1920&q=80" alt="" aria-hidden="true" fetchpriority="high">
+    <div class="hero-bg-overlay"></div>
+  </div>
+  <div class="container" style="width:100%">
+    <div class="page-hero__inner">
+      <div class="page-hero__content">
+        <span class="hero__eyebrow">Sobre nosotros</span>
+        <h1>Somos BÜRO ADC: una firma boutique de arquitectura, diseño y construcción</h1>
+        <p>Creemos que cada espacio debe responder a una necesidad real. Por eso integramos diseño, planificación, construcción, mobiliario y mantenimiento — para que el cliente trabaje con un solo aliado de principio a fin.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="section">
+  <div class="container">
+    <div class="about-intro">
+      <div class="about-intro__img">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=900&q=80" alt="Equipo BÜRO ADC">
+      </div>
+      <div class="about-intro__text">
+        <span class="section__eyebrow">Nuestra historia</span>
+        <h2>Una firma que nació del convencimiento de que los espacios importan</h2>
+        <p>En BÜRO ADC trabajamos para ofrecer experiencias excepcionales en cada proyecto de arquitectura, diseño y construcción. Creamos soluciones innovadoras, funcionales y hechas a la medida, apoyadas en un equipo profesional que acompaña al cliente desde la planificación hasta la entrega del espacio.</p>
+        <p>Nuestro compromiso es transformar ideas en espacios reales, funcionales y coherentes con las necesidades de empresas, negocios y clientes que buscan calidad, confianza y valor agregado.</p>
+        <p>Somos una firma boutique — eso significa que nos especializamos en pocos proyectos bien hechos, no en volumen. Cada cliente recibe atención directa de nuestro equipo técnico.</p>
+        <div style="display:flex;gap:24px;margin-top:24px;flex-wrap:wrap">
+          <div style="text-align:center">
+            <div style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--c-teal);line-height:1">+10</div>
+            <div style="font-size:.78rem;color:var(--c-gray);text-transform:uppercase;letter-spacing:.06em">Años de experiencia</div>
+          </div>
+          <div style="text-align:center">
+            <div style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--c-teal);line-height:1">+50</div>
+            <div style="font-size:.78rem;color:var(--c-gray);text-transform:uppercase;letter-spacing:.06em">Proyectos ejecutados</div>
+          </div>
+          <div style="text-align:center">
+            <div style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--c-teal);line-height:1">6</div>
+            <div style="font-size:.78rem;color:var(--c-gray);text-transform:uppercase;letter-spacing:.06em">Líneas de servicio</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALORES -->
+<section class="section section--gray">
+  <div class="container">
+    <div class="section__header">
+      <span class="section__eyebrow">Lo que nos define</span>
+      <h2>Nuestros valores</h2>
+      <p>Los principios que guían cada decisión de diseño, cada conversación con el cliente y cada etapa del proyecto.</p>
+    </div>
+    <div class="valores-grid">
+      <div class="valor-card">
+        <i class="fa-solid fa-handshake"></i>
+        <h4>Honestidad</h4>
+        <p>Comunicación abierta sobre alcances, tiempos y presupuestos. Sin promesas que no podemos cumplir.</p>
+      </div>
+      <div class="valor-card">
+        <i class="fa-solid fa-award"></i>
+        <h4>Calidad</h4>
+        <p>Cada detalle importa. Desde la especificación de materiales hasta la instalación final del mobiliario.</p>
+      </div>
+      <div class="valor-card">
+        <i class="fa-solid fa-user-gear"></i>
+        <h4>Servicio al cliente</h4>
+        <p>El cliente está en el centro. Escuchamos, adaptamos y acompañamos durante todo el proceso.</p>
+      </div>
+      <div class="valor-card">
+        <i class="fa-solid fa-lightbulb"></i>
+        <h4>Pasión por el diseño</h4>
+        <p>Diseñamos espacios porque creemos que el entorno físico impacta directamente el bienestar y la productividad.</p>
+      </div>
+      <div class="valor-card">
+        <i class="fa-solid fa-puzzle-piece"></i>
+        <h4>Soluciones a la medida</h4>
+        <p>Cada proyecto es único. No trabajamos desde moldes genéricos, sino desde las necesidades reales de cada cliente.</p>
+      </div>
+      <div class="valor-card">
+        <i class="fa-solid fa-circle-check"></i>
+        <h4>Cumplimiento</h4>
+        <p>El cronograma y el presupuesto acordado son un compromiso. Entregamos lo que prometemos.</p>
+      </div>
+      <div class="valor-card">
+        <i class="fa-solid fa-shield-halved"></i>
+        <h4>Integridad</h4>
+        <p>Actuamos con transparencia en cada decisión técnica, comercial y de ejecución del proyecto.</p>
+      </div>
+      <div class="valor-card">
+        <i class="fa-solid fa-comments"></i>
+        <h4>Comunicación abierta</h4>
+        <p>Mantenemos al cliente informado con reportes de avance y acceso directo a nuestro equipo técnico.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMA DE TRABAJAR -->
+<section class="section">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start" class="two-col-resp">
+      <div>
+        <span class="section__eyebrow">Cómo trabajamos</span>
+        <h2>Nuestra forma de llevar cada proyecto</h2>
+        <p style="margin-bottom:32px">No trabajamos desde soluciones genéricas. Cada proyecto comienza con una escucha activa y termina con un espacio que responde exactamente a las necesidades, el presupuesto y las expectativas del cliente.</p>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-item__year">Paso 01</div>
+            <h4>Escuchamos la necesidad</h4>
+            <p>Nos reunimos para entender el espacio, el equipo, la cultura corporativa y los objetivos del proyecto.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-item__year">Paso 02</div>
+            <h4>Analizamos el espacio y el alcance</h4>
+            <p>Levantamos planos, evaluamos condiciones existentes y definimos el alcance técnico y presupuestal.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-item__year">Paso 03</div>
+            <h4>Diseñamos la solución a la medida</h4>
+            <p>Propuesta de diseño con distribución, materiales, mobiliario y renders del resultado esperado.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-item__year">Paso 04</div>
+            <h4>Integramos todo y ejecutamos</h4>
+            <p>Coordinamos obra, materiales, mobiliario, acabados y tecnología en un proceso unificado.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-item__year">Paso 05</div>
+            <h4>Entregamos y seguimos</h4>
+            <p>Entrega formal del espacio listo para operar y acompañamiento posterior de mantenimiento.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=700&q=80"
+             alt="Proceso de trabajo BÜRO ADC"
+             style="border-radius:var(--r-xl);width:100%;aspect-ratio:3/4;object-fit:cover">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISIÓN -->
+<section class="section section--dark">
+  <div class="container">
+    <div style="max-width:760px;margin:0 auto;text-align:center">
+      <span class="section__eyebrow" style="color:var(--c-teal)">Nuestra misión</span>
+      <blockquote style="font-family:'Playfair Display',serif;font-size:clamp(1.3rem,2.5vw,2rem);font-weight:600;color:var(--c-white);line-height:1.4;margin:16px 0 24px;font-style:italic">
+        "Transformar ideas en espacios reales, funcionales y coherentes con las necesidades de cada cliente — con calidad, confianza y valor agregado en cada etapa del proyecto."
+      </blockquote>
+      <p style="color:rgba(255,255,255,.6);margin-bottom:32px">ADC Arquitectura Diseño y Construcciones S.A.S. — BÜRO ADC</p>
+      <a href="contacto.html" class="btn btn-primary btn-lg">Trabajemos juntos →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTES -->
+<div class="clientes">
+  <div class="container">
+    <div class="clientes__title">Empresas y proyectos en los que hemos participado</div>
+    <div class="clientes-grid">
+      <div class="cliente-badge">PNUD</div>
+      <div class="cliente-badge">Colliers International</div>
+      <div class="cliente-badge">Smith &amp; Nephew</div>
+      <div class="cliente-badge">BioMarin</div>
+      <div class="cliente-badge">IGT</div>
+      <div class="cliente-badge">Eurociencia</div>
+      <div class="cliente-badge">Caffenio</div>
+      <div class="cliente-badge">Healthcare Celltrion</div>
+      <div class="cliente-badge">Bancolombia</div>
+      <div class="cliente-badge">Ministerio de Transporte</div>
+      <div class="cliente-badge">León Aguilera Constructora</div>
+      <div class="cliente-badge">Cáceres &amp; Ferro</div>
+      <div class="cliente-badge">Llorente &amp; Cuenca</div>
+      <div class="cliente-badge">Zeven</div>
+      <div class="cliente-badge">Luxor Holding Empresarial</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="index.html" class="nav__logo" style="margin-bottom:16px;display:inline-flex">
+          <div class="nav__logo-mark">B</div>
+          <div class="nav__logo-text">
+            <span class="nav__logo-name">BÜRO ADC</span>
+            <span class="nav__logo-tagline">Arquitectura · Diseño · Construcción</span>
+          </div>
+        </a>
+        <p class="footer__desc">Firma boutique de arquitectura, diseño y construcción especializada en transformar espacios corporativos y comerciales en Colombia.</p>
+        <div class="footer__social">
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__title">Menú</div>
+        <div class="footer__links">
+          <a href="soluciones.html">Soluciones integrales</a>
+          <a href="productos.html">Todos los productos</a>
+          <a href="proyectos.html">Proyectos</a>
+          <a href="nosotros.html">Sobre BÜRO ADC</a>
+          <a href="contacto.html">Contacto</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__title">Productos</div>
+        <div class="footer__links">
+          <a href="productos.html#acabados">Acabados arquitectónicos</a>
+          <a href="productos.html#iluminacion">Iluminación</a>
+          <a href="productos.html#sillas">Sillas y mobiliario</a>
+          <a href="productos.html#sofas">Sofás y muebles hogar</a>
+          <a href="productos.html#tecnologia">Tecnología</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__title">Contacto</div>
+        <div class="footer__contact-item"><i class="fa-solid fa-location-dot"></i><span>Bogotá, Colombia</span></div>
+        <div class="footer__contact-item"><i class="fa-brands fa-whatsapp"></i><span>+57 300 000 0000</span></div>
+        <div class="footer__contact-item"><i class="fa-solid fa-envelope"></i><span>info@buroadc.com</span></div>
+        <div style="margin-top:16px"><a href="contacto.html" class="btn btn-primary btn-sm">Solicitar asesoría →</a></div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 ADC Arquitectura Diseño y Construcciones S.A.S. — BÜRO ADC.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="wa-float">
+  <span class="wa-float__label">¡Escríbenos!</span>
+  <a href="https://wa.me/573000000000" target="_blank" rel="noopener" class="wa-float__btn" aria-label="WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+</div>
+
+<script>
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 40); }, { passive: true });
+const hamburger = document.getElementById('navHamburger');
+const mobileNav = document.getElementById('navMobile');
+hamburger.addEventListener('click', () => {
+  mobileNav.classList.toggle('open');
+  document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+});
+</script>
+</body>
+</html>

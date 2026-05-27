@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productos — BÜRO ADC | Acabados, Iluminación, Mobiliario, Sofás y Tecnología</title>
+  <meta name="description" content="Explora las líneas de producto de BÜRO ADC: acabados arquitectónicos, iluminación, sillas y mobiliario de oficina, sofás y muebles para hogar, tecnología para espacios corporativos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Sticky category nav */
+    .cat-nav {
+      position: sticky;
+      top: var(--nav-h);
+      z-index: 90;
+      background: var(--c-white);
+      border-bottom: 1px solid var(--c-gray-lt);
+      padding: 0;
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    }
+    .cat-nav__inner {
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .cat-nav__inner::-webkit-scrollbar { display: none; }
+    .cat-nav__item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 16px 22px;
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--c-gray);
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: all var(--t);
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .cat-nav__item:hover, .cat-nav__item.active {
+      color: var(--c-teal-dk);
+      border-bottom-color: var(--c-teal);
+    }
+    .cat-nav__item i { font-size: .9rem; color: var(--c-teal); }
+
+    /* Highlight banner por categoría */
+    .cat-highlight {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      padding: 48px;
+      background: var(--c-teal-xs);
+      border-radius: var(--r-xl);
+      border: 1px solid rgba(20,145,155,.15);
+      margin-bottom: 48px;
+    }
+    .cat-highlight__img {
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      aspect-ratio: 16/10;
+    }
+    .cat-highlight__img img { width: 100%; height: 100%; object-fit: cover; }
+    .cat-highlight .section__eyebrow { margin-bottom: 8px; }
+    .cat-highlight h2 { margin-bottom: 12px; font-size: 1.8rem; }
+    .cat-highlight p { margin-bottom: 20px; font-size: .95rem; }
+    .cat-highlight ul {
+      display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px;
+    }
+    .cat-highlight ul li {
+      display: flex; align-items: center; gap: 8px;
+      font-size: .88rem; color: var(--c-text-lt);
+    }
+    .cat-highlight ul li i { color: var(--c-teal); font-size: .85rem; }
+
+    @media (max-width: 768px) {
+      .cat-highlight { grid-template-columns: 1fr; padding: 24px; gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ░░ NAVEGACIÓN ░░ -->
+<nav class="nav scrolled" id="mainNav">
+  <div class="container">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <div class="nav__logo-mark">B</div>
+        <div class="nav__logo-text">
+          <span class="nav__logo-name">BÜRO ADC</span>
+          <span class="nav__logo-tagline">Arquitectura · Diseño · Construcción</span>
+        </div>
+      </a>
+      <div class="nav__links">
+        <a href="soluciones.html" class="nav__link">Soluciones</a>
+        <div class="nav__dropdown">
+          <a href="productos.html" class="nav__link active">Productos <i class="fa-solid fa-chevron-down" style="font-size:.7rem"></i></a>
+          <div class="nav__dropdown-menu">
+            <a href="#acabados" class="nav__dropdown-item"><i class="fa-solid fa-layer-group"></i> Acabados Arquitectónicos</a>
+            <a href="#iluminacion" class="nav__dropdown-item"><i class="fa-solid fa-lightbulb"></i> Iluminación</a>
+            <a href="#sillas" class="nav__dropdown-item"><i class="fa-solid fa-chair"></i> Sillas y Mobiliario Oficina</a>
+            <a href="#sofas" class="nav__dropdown-item"><i class="fa-solid fa-couch"></i> Sofás y Muebles Hogar</a>
+            <a href="#tecnologia" class="nav__dropdown-item"><i class="fa-solid fa-display"></i> Tecnología</a>
+          </div>
+        </div>
+        <a href="proyectos.html" class="nav__link">Proyectos</a>
+        <a href="nosotros.html" class="nav__link">Nosotros</a>
+      </div>
+      <a href="contacto.html" class="btn btn-primary nav__cta btn-sm">Solicitar asesoría →</a>
+      <button class="nav__hamburger" id="navHamburger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="nav__mobile" id="navMobile">
+  <a href="soluciones.html" class="nav__mobile-link">Soluciones integrales</a>
+  <a href="productos.html" class="nav__mobile-link">Todos los productos</a>
+  <a href="#acabados" class="nav__mobile-link" style="padding-left:28px;font-size:.9rem;color:rgba(255,255,255,.6)">· Acabados</a>
+  <a href="#iluminacion" class="nav__mobile-link" style="padding-left:28px;font-size:.9rem;color:rgba(255,255,255,.6)">· Iluminación</a>
+  <a href="#sillas" class="nav__mobile-link" style="padding-left:28px;font-size:.9rem;color:rgba(255,255,255,.6)">· Sillas y Mobiliario</a>
+  <a href="#sofas" class="nav__mobile-link" style="padding-left:28px;font-size:.9rem;color:rgba(255,255,255,.6)">· Sofás y Muebles</a>
+  <a href="#tecnologia" class="nav__mobile-link" style="padding-left:28px;font-size:.9rem;color:rgba(255,255,255,.6)">· Tecnología</a>
+  <a href="proyectos.html" class="nav__mobile-link">Proyectos</a>
+  <a href="nosotros.html" class="nav__mobile-link">Nosotros</a>
+  <a href="contacto.html" class="nav__mobile-cta">Solicitar asesoría →</a>
+</div>
+
+<!-- ░░ HERO INTERIOR ░░ -->
+<section class="page-hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1920&q=80" alt="" aria-hidden="true" fetchpriority="high">
+    <div class="hero-bg-overlay"></div>
+  </div>
+
+  <div class="breadcrumb" style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:var(--max-w);padding:calc(var(--nav-h) + 12px) 24px 0">
+    <a href="index.html">Inicio</a>
+    <span><i class="fa-solid fa-chevron-right" style="font-size:.6rem"></i></span>
+    <span class="current">Productos</span>
+  </div>
+
+  <div class="container" style="width:100%">
+    <div class="page-hero__inner">
+      <div class="page-hero__content">
+        <span class="hero__eyebrow">Catálogo BÜRO ADC</span>
+        <h1>Productos para dotar, renovar y mejorar tu espacio</h1>
+        <p>Cinco líneas de producto seleccionadas para empresas y proyectos que buscan calidad, funcionalidad y diseño. Cotiza puntualmente o descubre la solución integral.</p>
+      </div>
+      <div class="page-hero__glass">
+        <div class="page-hero__glass-item"><i class="fa-solid fa-layer-group"></i> Acabados Arquitectónicos</div>
+        <div class="page-hero__glass-item"><i class="fa-solid fa-lightbulb"></i> Iluminación</div>
+        <div class="page-hero__glass-item"><i class="fa-solid fa-chair"></i> Sillas y Mobiliario Oficina</div>
+        <div class="page-hero__glass-item"><i class="fa-solid fa-couch"></i> Sofás y Muebles Hogar</div>
+        <div class="page-hero__glass-item"><i class="fa-solid fa-display"></i> Tecnología</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ CATEGORÍA NAV STICKY ░░ -->
+<nav class="cat-nav">
+  <div class="container">
+    <div class="cat-nav__inner">
+      <a href="#acabados" class="cat-nav__item"><i class="fa-solid fa-layer-group"></i> Acabados Arquitectónicos</a>
+      <a href="#iluminacion" class="cat-nav__item"><i class="fa-solid fa-lightbulb"></i> Iluminación</a>
+      <a href="#sillas" class="cat-nav__item"><i class="fa-solid fa-chair"></i> Sillas y Mobiliario Oficina</a>
+      <a href="#sofas" class="cat-nav__item"><i class="fa-solid fa-couch"></i> Sofás y Muebles Hogar</a>
+      <a href="#tecnologia" class="cat-nav__item"><i class="fa-solid fa-display"></i> Tecnología</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================= -->
+<!-- SECCIÓN 1: ACABADOS ARQUITECTÓNICOS -->
+<!-- ============================================= -->
+<section class="cat-section" id="acabados">
+  <div class="container">
+    <div class="cat-highlight">
+      <div class="cat-highlight__img">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&q=80" alt="Acabados arquitectónicos">
+      </div>
+      <div>
+        <div class="cat-section__tag"><i class="fa-solid fa-layer-group"></i> Categoría 01</div>
+        <h2>Acabados Arquitectónicos</h2>
+        <p>Materiales y revestimientos que elevan la calidad estética y funcional de cada espacio. Seleccionados para proyectos de adecuación, remodelación y construcción corporativa.</p>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Pisos y revestimientos de alta resistencia</li>
+          <li><i class="fa-solid fa-check"></i> Enchapes y materiales pétreos</li>
+          <li><i class="fa-solid fa-check"></i> Divisiones de vidrio y paneles</li>
+          <li><i class="fa-solid fa-check"></i> Cielos rasos y sistemas de techo</li>
+          <li><i class="fa-solid fa-check"></i> Pinturas especializadas y texturas</li>
+        </ul>
+        <a href="contacto.html?tipo=acabados" class="btn btn-primary">Solicitar muestra o cotización <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+
+    <div class="productos-grid">
+      <div class="producto-card">
+        <div class="producto-card__img">
+          <img src="https://images.unsplash.com/photo-1612965607446-25e1332775ae?w=400&q=80" alt="Pisos laminados">
+        </div>
+        <div class="producto-card__body">
+          <div class="producto-card__cat">Pisos</div>
+          <h4>Pisos laminados y vinílicos</h4>
+          <p>Alta resistencia al tráfico intenso, fácil instalación y mantenimiento.</p>
+        </div>
+        <div class="producto-card__footer">
+          <a href="contacto.html" class="producto-card__cta">Cotizar <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="producto-card">
+        <div class="producto-card__img">
+          <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=400&q=80" alt="Enchapes">
+        </div>
+        <div class="producto-card__body">
+          <div class="producto-card__cat">Enchapes</div>
+          <h4>Enchapes y cerámicas</h4>
+          <p>Variedad de formatos y texturas para pisos, paredes y áreas húmedas.</p>
+        </div>
+        <div class="producto-card__footer">
+          <a href="contacto.html" class="producto-card__cta">Cotizar <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="producto-card">
+        <div class="producto-card__img">
+          <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&q=80" alt="Divisiones de vidrio">
+        </div>
+        <div class="producto-card__body">
+          <div class="producto-card__cat">Divisiones</div>
+          <h4>Sistemas de divisiones vidriadas</h4>
+          <p>Divisiones modulares que maximizan luz natural y generan ambientes modernos.</p>
+        </div>
+        <div class="producto-card__footer">
+          <a href="contacto.html" class="producto-card__cta">Cotizar <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="producto-card">
+        <div class="producto-card__img">
+          <img src="https://images.unsplash.com/photo-1556909212-d5b604d0c90d?w=400&q=80" alt="Cielos rasos">
+        </div>
+        <div class="producto-card__body">
+          <div class="producto-card__cat">Cielos rasos</div>
+          <h4>Cielos rasos y paneles acústicos</h4>
+          <p>Sistemas de techo funcionales con integración de iluminación y ductos.</p>
+        </div>
+        <div class="producto-card__footer">
+          <a href="contacto.html" class="producto-card__cta">Cotizar <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================= -->
+<!-- SECCIÓN 2: ILUMINACIÓN -->
+<!-- ============================================= -->
+<section class="cat-section section--gray" id="iluminacion">
+  <div class="container">
+    <div class="cat-highlight">
+      <div>
+        <div class="cat-section__tag"><i class="fa-solid fa-lightbulb"></i> Categoría 02</div>
+        <h2>Iluminación</h2>
+        <p>La iluminación correcta mejora la productividad, el confort y la imagen del espacio. Ofrecemos soluciones para oficinas, espacios comerciales y áreas de bienestar corporativo.</p>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Luminarias técnicas para oficina</li>
+          <li><i class="fa-solid fa-check"></i> Iluminación decorativa y de ambiente</li>
+          <li><i class="fa-solid fa-check"></i> Sistemas LED de bajo consumo</li>
+          <li><i class="fa-solid fa-check"></i> Iluminación de emergencia y seguridad</li>
+          <li><i class="fa-solid fa-check"></i> Diseño de plan lumínico personalizado</li>
+        </ul>
+        <a href="contacto.html?tipo=iluminacion" class="btn btn-primary">Diseñar mi plan de iluminación <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="cat-highlight__img">
+        <img src="https://images.unsplash.com/photo-1524484485831-a92ffc0de03f?w=900&q=80" alt="Iluminación interior">
+      </div>
+    </div>
+
+    <div class="productos-grid">
+      <div class="producto-card">
+        <div class="producto-card__img">
+          <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=400&q=80" alt="Paneles LED">
+        </div>
+        <div class="producto-card__body">
+          <div class="producto-card__cat">Luminarias técnicas</div>
+          <h4>Paneles LED para oficina</h4>
+          <p>Luz uniforme, bajo consumo energético y larga vida útil para espacios de trabajo.</p>
+        </div>
+        <div class="producto-card__footer">
+          <a href="contacto.html" class="producto-card__cta">Cotizar <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="producto-card">
+        <div class="producto-card__img">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Luminarias decorativas">
+        </div>
+        <div class="producto-card__body">
+          <div class="producto-card__cat">Decorativas</div>
+          <h4>Lámparas colgantes y de diseño</h4>
+          <p>Para salas de juntas, recepciones y áreas de descanso con alto impacto visual.</p>
+        </div>
+        <div class="producto-card__footer">
+          <a href="contacto.html" class="producto-card__cta">Cotizar <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="producto-card">
+        <div class="producto-card__img">
+          <img src="https://images.unsplash.com/photo-1565372024900-2bade3ee30cb?w=400&q=80" alt="Iluminación de acento">
+        </div>
+        <div class="producto-card__body">
+          <div class="producto-card__cat">Acento</div>
+          <h4>Iluminación de acento y perfiles LED</h4>
+          <p>Perfiles empotrables y tiras LED para destacar arquitectura e identidad corporativa.</p>
+        </div>
+        <div class="producto-card__footer">
+          <a href="contacto.html" class="producto-card__cta">Cotizar <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="producto-card">
+        <div class="producto-card__img">
+          <img src="https://images.unsplash.com/photo-1616486788371-62d930495c44?w=400&q=80" alt="Iluminación exterior">
+        </div>
+        <div class="producto-card__body">
+          <div class="producto-card__cat">Exterior / Emergencia</div>
+          <h4>Iluminación de fachada y emergencia</h4>
+          <p>Soluciones para circulaciones, parqueaderos, fachadas y rutas de evacuación.</p>
+        </div>
+        <div class="producto-card__footer">
+          <a href="contacto.html" class="producto-card__cta">Cotizar <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================= -->
+<!-- SECCIÓN 3: SILLAS Y MOBILIARIO OFICINA -->
+<!-- ============================================= -->
+<section class="cat-section" id="sillas">
+  <div class="container">
+    <div class="cat-highlight">
+      <div class="cat-highlight__img">
+        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=900&q=80" alt="Sillas y mobiliario de oficina">
+      </div>
+      <div>
+        <div class="cat-section__tag"><i class="fa-solid fa-chair"></i> Categoría 03</div>
+        <h2>Sillas y Mobiliario de Oficina</h2>
+        <p>Mobiliario funcional y ergonómico para puestos de trabajo, salas de juntas, recepciones y áreas colaborativas. Diseño que eleva la imagen corporativa y el bienestar del equipo.</p>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Sillas ergonómicas y ejecutivas</li>
+          <li><i class="fa-solid fa-check"></i> Escritorios y estaciones de trabajo</li>
+          <li><i class="fa-solid fa-check"></i> Mesas de reunión y salas de juntas</li>
+          <li><i class="fa-solid fa-check"></i> Mobiliario de recepción y espera</li>
+          <li><i class="fa-solid fa-check"></i> Archivadores y muebles de almacenamiento</li>
+        </ul>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a href="contacto.html?tipo=mobiliario" class="btn btn-primary">Cotizar mobiliario <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="soluciones.html" class="btn btn-outline">Dotar toda la oficina</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="productos-grid">
+      <div class="producto-card">
+        <div class="producto-card__img">
+          <img src="https://images.unsplash.com/photo-1580480055273-228ff5388ef8?w=400&q=80" alt="Silla ergonómica">
+        </div>
+        <div class="producto-card__body">
+          <div class="producto-card__cat">Sillas</div>
+          <h4>Sillas ergonómicas de trabajo</h4>
+          <p>Diseño ergonómico certificado para jornadas largas y mayor productividad.</p>
+        </div>
+        <div class="producto-card__footer">
+          <a href="contacto.html" class="producto-card__cta">Cotizar <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="producto-card">
+        <div class="producto-card__img">
+          <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=400&q=80" alt="Escritorios">
+        </div>
+        <div class="producto-card__body">
+          <div class="producto-card__cat">Escritorios</div>
+          <h4>Escritorios y estaciones de trabajo</h4>
+          <p>Desde puestos individuales hasta configuraciones en L y Open Space.</p>
+        </div>
+        <div class="producto-card__footer">
+          <a href="contacto.html" class="producto-card__cta">Cotizar <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="producto-card">
+        <div class="producto-card__img">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&q=80" alt="Mesa de reunión">
+        </div>
+        <div class="producto-card__body">
+          <div class="producto-card__cat">Salas de juntas</div>
+          <h4>Mesas y sillas para reuniones</h4>
+          <p>Configuraciones para 4 a 20 personas. Diseños corporativos y ejecutivos.</p>
+        </div>
+        <div class="producto-card__footer">
+          <a href="contacto.html" class="producto-card__cta">Cotizar <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="producto-card">
+        <div class="producto-card__img">
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=400&q=80" alt="Mobiliario de recepción">
+        </div>
+        <div class="producto-card__body">
+          <div class="producto-card__cat">Recepción y espera</div>
+          <h4>Mobiliario de recepción</h4>
+          <p>Mostradores, muebles de espera y elementos que definen la primera impresión.</p>
+        </div>
+        <div class="producto-card__footer">
+          <a href="contacto.html" class="producto-card__cta">Cotizar <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================= -->
+<!-- SECCIÓN 4: SOFÁS Y MUEBLES PARA HOGAR -->
+<!-- ============================================= -->
+<section class="cat-section section--gray" id="sofas">
+  <div class="container">
+    <div class="cat-highlight">
+      <div>
+        <div class="cat-section__tag"><i class="fa-solid fa-couch"></i> Categoría 04</div>
+        <h2>Sofás y Muebles para Hogar</h2>
+        <p>Muebles de diseño para zonas de descanso, bienestar corporativo y áreas de espera de alto estándar. También para proyectos residenciales que buscan calidad y estética.</p>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Sofás individuales y modulares</li>
+          <li><i class="fa-solid fa-check"></i> Sillones y butacas de diseño</li>
+          <li><i class="fa-solid fa-check"></i> Mesas de centro y auxiliares</li>
+          <li><i class="fa-solid fa-check"></i> Muebles para áreas de bienestar en oficinas</li>
+          <li><i class="fa-solid fa-check"></i> Tapicería y materiales premium</li>
+        </ul>
+        <a href="contacto.html?tipo=sofas" class="btn btn-primary">Ver opciones disponibles <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="cat-highlight__img">
+        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=900&q=80" alt="Sofás y muebles de hogar">
+      </div>
+    </div>
+
+    <div class="productos-grid">
+      <div class="producto-card">
+        <div class="producto-card__img">
+          <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=80" alt="Sofá modular">
+        </div>
+        <div class="producto-card__body">
+          <div class="producto-card__cat">Sofás</div>
+          <h4>Sofás modulares de diseño</h4>
+          <p>Configuraciones flexibles para lounges corporativos y salas de espera premium.</p>
+        </div>
+        <div class="producto-card__footer">
+          <a href="contacto.html" class="producto-card__cta">Cotizar <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="producto-card">
+        <div class="producto-card__img">
+          <img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?w=400&q=80" alt="Sillón de diseño">
+        </div>
+        <div class="producto-card__body">
+          <div class="producto-card__cat">Sillones</div>
+          <h4>Sillones y butacas</h4>
+          <p>Diseño contemporáneo para complementar recepciones, salas VIP y espacios de bienestar.</p>
+        </div>
+        <div class="producto-card__footer">
+          <a href="contacto.html" class="producto-card__cta">Cotizar <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="producto-card">
+        <div class="producto-card__img">
+          <img src="https://images.unsplash.com/photo-1506439773649-6e0eb8cfb237?w=400&q=80" alt="Mesas de centro">
+        </div>
+        <div class="producto-card__body">
+          <div class="producto-card__cat">Mesas</div>
+          <h4>Mesas de centro y auxiliares</h4>
+          <p>En madera, vidrio, mármol y metal. Piezas que definen la estética del espacio.</p>
+        </div>
+        <div class="producto-card__footer">
+          <a href="contacto.html" class="producto-card__cta">Cotizar <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="producto-card">
+        <div class="producto-card__img">
+          <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=400&q=80" alt="Tapetes y textiles">
+        </div>
+        <div class="producto-card__body">
+          <div class="producto-card__cat">Complementos</div>
+          <h4>Tapetes, textiles y accesorios</h4>
+          <p>Elementos que terminan de definir el ambiente y la identidad del espacio.</p>
+        </div>
+        <div class="producto-card__footer">
+          <a href="contacto.html" class="producto-card__cta">Cotizar <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================= -->
+<!-- SECCIÓN 5: TECNOLOGÍA -->
+<!-- ============================================= -->
+<section class="cat-section" id="tecnologia">
+  <div class="container">
+    <div class="cat-highlight">
+      <div class="cat-highlight__img">
+        <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=900&q=80" alt="Tecnología para oficinas">
+      </div>
+      <div>
+        <div class="cat-section__tag"><i class="fa-solid fa-display"></i> Categoría 05</div>
+        <h2>Tecnología</h2>
+        <p>Soluciones tecnológicas integradas al diseño del espacio. Equipamos oficinas con sistemas de videoconferencia, audio, pantallas, control de acceso y automatización inteligente.</p>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Pantallas y monitores para salas</li>
+          <li><i class="fa-solid fa-check"></i> Sistemas de videoconferencia</li>
+          <li><i class="fa-solid fa-check"></i> Audio y control de ambiente</li>
+          <li><i class="fa-solid fa-check"></i> Control de acceso y seguridad</li>
+          <li><i class="fa-solid fa-check"></i> Automatización de espacios de trabajo</li>
+        </ul>
+        <a href="contacto.html?tipo=tecnologia" class="btn btn-primary">Integrar tecnología a mi espacio <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+
+    <div class="productos-grid">
+      <div class="producto-card">
+        <div class="producto-card__img">
+          <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=80" alt="Pantallas para salas">
+        </div>
+        <div class="producto-card__body">
+          <div class="producto-card__cat">Pantallas</div>
+          <h4>Pantallas y sistemas de presentación</h4>
+          <p>Para salas de juntas, recepciones y auditorios. Instalación incluida.</p>
+        </div>
+        <div class="producto-card__footer">
+          <a href="contacto.html" class="producto-card__cta">Cotizar <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="producto-card">
+        <div class="producto-card__img">
+          <img src="https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?w=400&q=80" alt="Videoconferencia">
+        </div>
+        <div class="producto-card__body">
+          <div class="producto-card__cat">Videoconferencia</div>
+          <h4>Salas de videoconferencia</h4>
+          <p>Sistemas completos con cámara, micrófono y software integrado para reuniones híbridas.</p>
+        </div>
+        <div class="producto-card__footer">
+          <a href="contacto.html" class="producto-card__cta">Cotizar <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="producto-card">
+        <div class="producto-card__img">
+          <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=400&q=80" alt="Control de acceso">
+        </div>
+        <div class="producto-card__body">
+          <div class="producto-card__cat">Seguridad</div>
+          <h4>Control de acceso y CCTV</h4>
+          <p>Torniquetes, lectores biométricos, cámaras y gestión de visitantes.</p>
+        </div>
+        <div class="producto-card__footer">
+          <a href="contacto.html" class="producto-card__cta">Cotizar <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="producto-card">
+        <div class="producto-card__img">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Automatización">
+        </div>
+        <div class="producto-card__body">
+          <div class="producto-card__cat">Smart Office</div>
+          <h4>Automatización de espacios</h4>
+          <p>Control inteligente de iluminación, clima, persianas y seguridad desde un solo punto.</p>
+        </div>
+        <div class="producto-card__footer">
+          <a href="contacto.html" class="producto-card__cta">Cotizar <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ CTA FINAL ░░ -->
+<section class="cta-section">
+  <div class="cta-section__bg">
+    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&q=80" alt="">
+    <div class="cta-section__overlay"></div>
+  </div>
+  <div class="container">
+    <div class="cta-section__inner">
+      <span class="section__eyebrow" style="color:var(--c-teal)">¿No encuentras lo que buscas?</span>
+      <h2>Cuéntanos qué necesitas</h2>
+      <p>Nuestro equipo puede asesorarte para encontrar el producto exacto o diseñar una solución completa para tu espacio.</p>
+      <div class="cta-btns">
+        <a href="https://wa.me/573000000000" target="_blank" class="btn btn-primary btn-lg">
+          <i class="fa-brands fa-whatsapp"></i> Cotizar por WhatsApp
+        </a>
+        <a href="contacto.html" class="btn btn-ghost btn-lg">Solicitar propuesta completa</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ FOOTER ░░ -->
+<footer>
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="index.html" class="nav__logo" style="margin-bottom:16px;display:inline-flex">
+          <div class="nav__logo-mark">B</div>
+          <div class="nav__logo-text">
+            <span class="nav__logo-name">BÜRO ADC</span>
+            <span class="nav__logo-tagline">Arquitectura · Diseño · Construcción</span>
+          </div>
+        </a>
+        <p class="footer__desc">Firma boutique de arquitectura, diseño y construcción especializada en transformar espacios corporativos y comerciales en Colombia.</p>
+        <div class="footer__social">
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__title">Menú</div>
+        <div class="footer__links">
+          <a href="soluciones.html">Soluciones integrales</a>
+          <a href="productos.html">Todos los productos</a>
+          <a href="proyectos.html">Proyectos</a>
+          <a href="nosotros.html">Sobre BÜRO ADC</a>
+          <a href="contacto.html">Contacto</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__title">Productos</div>
+        <div class="footer__links">
+          <a href="#acabados">Acabados arquitectónicos</a>
+          <a href="#iluminacion">Iluminación</a>
+          <a href="#sillas">Sillas y mobiliario</a>
+          <a href="#sofas">Sofás y muebles hogar</a>
+          <a href="#tecnologia">Tecnología</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__title">Contacto</div>
+        <div class="footer__contact-item">
+          <i class="fa-solid fa-location-dot"></i>
+          <span>Bogotá, Colombia</span>
+        </div>
+        <div class="footer__contact-item">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span>+57 300 000 0000</span>
+        </div>
+        <div class="footer__contact-item">
+          <i class="fa-solid fa-envelope"></i>
+          <span>info@buroadc.com</span>
+        </div>
+        <div style="margin-top:16px">
+          <a href="contacto.html" class="btn btn-primary btn-sm">Solicitar asesoría →</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 ADC Arquitectura Diseño y Construcciones S.A.S. — BÜRO ADC.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="wa-float">
+  <span class="wa-float__label">¡Cotiza aquí!</span>
+  <a href="https://wa.me/573000000000" target="_blank" rel="noopener" class="wa-float__btn" aria-label="WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+</div>
+
+<script>
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+const hamburger = document.getElementById('navHamburger');
+const mobileNav = document.getElementById('navMobile');
+hamburger.addEventListener('click', () => {
+  mobileNav.classList.toggle('open');
+  document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+});
+
+/* Highlight cat nav on scroll */
+const sections = ['acabados','iluminacion','sillas','sofas','tecnologia'];
+const navItems = document.querySelectorAll('.cat-nav__item');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 200) current = id;
+  });
+  navItems.forEach(item => {
+    item.classList.toggle('active', item.getAttribute('href') === '#' + current);
+  });
+}, { passive: true });
+</script>
+</body>
+</html>

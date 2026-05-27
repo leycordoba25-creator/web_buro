@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soluciones Integrales — BÜRO ADC | Arquitectura, Diseño y Construcción</title>
+  <meta name="description" content="BÜRO ADC ofrece soluciones integrales: diseño y planificación, construcción y remodelación, mobiliario, acabados, iluminación y gestión de proyectos para espacios corporativos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .servicio-detalle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      padding: 72px 0;
+      border-bottom: 1px solid var(--c-gray-lt);
+    }
+    .servicio-detalle:last-of-type { border-bottom: none; }
+    .servicio-detalle.reverse { direction: rtl; }
+    .servicio-detalle.reverse > * { direction: ltr; }
+    .servicio-detalle__img {
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+    .servicio-detalle__img img { width: 100%; height: 100%; object-fit: cover; }
+    .servicio-detalle__num {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      font-weight: 700;
+      color: var(--c-teal-lt);
+      line-height: 1;
+      margin-bottom: -8px;
+    }
+    .servicio-detalle h3 { margin-bottom: 12px; font-size: 1.6rem; }
+    .servicio-detalle p { margin-bottom: 16px; }
+    .servicio-detalle ul { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+    .servicio-detalle ul li {
+      display: flex; align-items: center; gap: 8px;
+      font-size: .9rem; color: var(--c-text-lt);
+    }
+    .servicio-detalle ul li i { color: var(--c-teal); }
+    .casos-uso {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 48px;
+    }
+    .caso-card {
+      padding: 24px;
+      border-radius: var(--r-md);
+      background: var(--c-white);
+      border: 1px solid var(--c-gray-lt);
+      transition: all var(--t);
+    }
+    .caso-card:hover {
+      border-color: var(--c-teal);
+      box-shadow: var(--s-md);
+      transform: translateY(-3px);
+    }
+    .caso-card__icon {
+      width: 44px; height: 44px;
+      background: var(--c-teal-lt);
+      border-radius: var(--r-sm);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--c-teal-dk);
+      margin-bottom: 14px;
+      font-size: 1.1rem;
+    }
+    .caso-card h4 { font-size: 1rem; margin-bottom: 6px; }
+    .caso-card p { font-size: .85rem; }
+    @media (max-width: 900px) {
+      .servicio-detalle { grid-template-columns: 1fr; gap: 32px; }
+      .servicio-detalle.reverse { direction: ltr; }
+      .casos-uso { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .casos-uso { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav scrolled" id="mainNav">
+  <div class="container">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <div class="nav__logo-mark">B</div>
+        <div class="nav__logo-text">
+          <span class="nav__logo-name">BÜRO ADC</span>
+          <span class="nav__logo-tagline">Arquitectura · Diseño · Construcción</span>
+        </div>
+      </a>
+      <div class="nav__links">
+        <a href="soluciones.html" class="nav__link active">Soluciones</a>
+        <div class="nav__dropdown">
+          <a href="productos.html" class="nav__link">Productos <i class="fa-solid fa-chevron-down" style="font-size:.7rem"></i></a>
+          <div class="nav__dropdown-menu">
+            <a href="productos.html#acabados" class="nav__dropdown-item"><i class="fa-solid fa-layer-group"></i> Acabados Arquitectónicos</a>
+            <a href="productos.html#iluminacion" class="nav__dropdown-item"><i class="fa-solid fa-lightbulb"></i> Iluminación</a>
+            <a href="productos.html#sillas" class="nav__dropdown-item"><i class="fa-solid fa-chair"></i> Sillas y Mobiliario Oficina</a>
+            <a href="productos.html#sofas" class="nav__dropdown-item"><i class="fa-solid fa-couch"></i> Sofás y Muebles Hogar</a>
+            <a href="productos.html#tecnologia" class="nav__dropdown-item"><i class="fa-solid fa-display"></i> Tecnología</a>
+          </div>
+        </div>
+        <a href="proyectos.html" class="nav__link">Proyectos</a>
+        <a href="nosotros.html" class="nav__link">Nosotros</a>
+      </div>
+      <a href="contacto.html" class="btn btn-primary nav__cta btn-sm">Solicitar asesoría →</a>
+      <button class="nav__hamburger" id="navHamburger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<div class="nav__mobile" id="navMobile">
+  <a href="soluciones.html" class="nav__mobile-link">Soluciones integrales</a>
+  <a href="productos.html" class="nav__mobile-link">Todos los productos</a>
+  <a href="proyectos.html" class="nav__mobile-link">Proyectos</a>
+  <a href="nosotros.html" class="nav__mobile-link">Nosotros</a>
+  <a href="contacto.html" class="nav__mobile-cta">Solicitar asesoría →</a>
+</div>
+
+<!-- HERO INTERIOR -->
+<section class="page-hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1920&q=80" alt="" aria-hidden="true" fetchpriority="high">
+    <div class="hero-bg-overlay"></div>
+  </div>
+  <div class="container" style="width:100%">
+    <div class="page-hero__inner">
+      <div class="page-hero__content">
+        <span class="hero__eyebrow">Soluciones integrales</span>
+        <h1>De la idea al espacio listo para operar</h1>
+        <p>Un único aliado que integra arquitectura, diseño, construcción, mobiliario, acabados e iluminación para que el resultado sea coherente, funcional y entregado en el tiempo acordado.</p>
+      </div>
+      <div class="page-hero__glass">
+        <div class="page-hero__glass-item"><i class="fa-solid fa-compass-drafting"></i> Diseño y planificación</div>
+        <div class="page-hero__glass-item"><i class="fa-solid fa-helmet-safety"></i> Construcción y remodelación</div>
+        <div class="page-hero__glass-item"><i class="fa-solid fa-couch"></i> Mobiliario y dotación</div>
+        <div class="page-hero__glass-item"><i class="fa-solid fa-layer-group"></i> Acabados e iluminación</div>
+        <div class="page-hero__glass-item"><i class="fa-solid fa-wrench"></i> Mantenimiento de obra</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO DIFERENCIADOR -->
+<section class="section section--teal-lt">
+  <div class="container">
+    <div style="max-width:760px;margin:0 auto;text-align:center">
+      <span class="section__eyebrow">¿Por qué BÜRO ADC?</span>
+      <h2>Reducimos la complejidad de transformar un espacio</h2>
+      <p style="font-size:1.05rem;margin-top:12px">Cuando un proyecto de oficina o espacio comercial requiere arquitecto, constructor, proveedor de muebles, de acabados y de tecnología por separado, el cliente termina coordinando 5 contratos distintos, 5 cronogramas distintos y 5 puntos de contacto distintos. <strong>BÜRO ADC lo resuelve con uno.</strong></p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px" class="three-col-resp">
+      <div style="padding:24px;background:var(--c-white);border-radius:var(--r-md);border:1px solid rgba(20,145,155,.2);text-align:center">
+        <i class="fa-solid fa-circle-minus" style="font-size:1.8rem;color:var(--c-gray-md);margin-bottom:12px;display:block"></i>
+        <h4 style="font-size:1rem;margin-bottom:8px">Sin BÜRO ADC</h4>
+        <p style="font-size:.85rem">5+ proveedores, múltiples contratos, descoordinación, sobrecostos y retrasos.</p>
+      </div>
+      <div style="padding:24px;background:var(--c-teal);border-radius:var(--r-md);text-align:center;color:var(--c-white)">
+        <i class="fa-solid fa-circle-arrow-right" style="font-size:1.8rem;color:rgba(255,255,255,.7);margin-bottom:12px;display:block"></i>
+        <h4 style="font-size:1rem;margin-bottom:8px;color:var(--c-white)">Con BÜRO ADC</h4>
+        <p style="font-size:.85rem;color:rgba(255,255,255,.8)">Un solo aliado, un cronograma, un punto de contacto, un resultado coherente.</p>
+      </div>
+      <div style="padding:24px;background:var(--c-white);border-radius:var(--r-md);border:1px solid rgba(20,145,155,.2);text-align:center">
+        <i class="fa-solid fa-circle-check" style="font-size:1.8rem;color:var(--c-teal);margin-bottom:12px;display:block"></i>
+        <h4 style="font-size:1rem;margin-bottom:8px">El resultado</h4>
+        <p style="font-size:.85rem">Espacio funcional, estético y listo para operar — dentro del presupuesto y el plazo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS DETALLADOS -->
+<section class="section">
+  <div class="container">
+    <div class="section__header">
+      <span class="section__eyebrow">Nuestros servicios</span>
+      <h2>Qué incluye cada solución</h2>
+    </div>
+
+    <div class="servicio-detalle">
+      <div class="servicio-detalle__img">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&q=80" alt="Diseño y planificación de espacios">
+      </div>
+      <div>
+        <div class="servicio-detalle__num">01</div>
+        <h3>Diseño y planificación de espacios</h3>
+        <p>Creamos soluciones espaciales a la medida de cada empresa, considerando funcionalidad, circulación, experiencia del usuario, imagen corporativa y necesidades operativas. El diseño es el primer paso que define la calidad de todo lo demás.</p>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Levantamiento y análisis del espacio existente</li>
+          <li><i class="fa-solid fa-check"></i> Diseño arquitectónico y de interiores</li>
+          <li><i class="fa-solid fa-check"></i> Distribución funcional y zonificación</li>
+          <li><i class="fa-solid fa-check"></i> Renders y visualizaciones del proyecto</li>
+          <li><i class="fa-solid fa-check"></i> Especificaciones técnicas y planos de detalle</li>
+        </ul>
+        <a href="contacto.html?tipo=diseno" class="btn btn-primary btn-sm">Solicitar consultoría de diseño →</a>
+      </div>
+    </div>
+
+    <div class="servicio-detalle reverse">
+      <div class="servicio-detalle__img">
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&q=80" alt="Construcción y remodelación">
+      </div>
+      <div>
+        <div class="servicio-detalle__num">02</div>
+        <h3>Construcción, remodelación y adecuación</h3>
+        <p>Ejecutamos obras para transformar oficinas, locales comerciales y espacios corporativos con un enfoque técnico, organizado y orientado al cumplimiento del plazo y la calidad acordada.</p>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Adecuación de oficinas y áreas comunes</li>
+          <li><i class="fa-solid fa-check"></i> Construcción de locales y espacios comerciales</li>
+          <li><i class="fa-solid fa-check"></i> Remodelación integral y parcial</li>
+          <li><i class="fa-solid fa-check"></i> Instalaciones eléctricas, hidráulicas y de red</li>
+          <li><i class="fa-solid fa-check"></i> Coordinación de proveedores especializados</li>
+        </ul>
+        <a href="contacto.html?tipo=construccion" class="btn btn-primary btn-sm">Consultar sobre mi proyecto →</a>
+      </div>
+    </div>
+
+    <div class="servicio-detalle">
+      <div class="servicio-detalle__img">
+        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=900&q=80" alt="Mobiliario y dotación">
+      </div>
+      <div>
+        <div class="servicio-detalle__num">03</div>
+        <h3>Mobiliario y dotación integral</h3>
+        <p>Suministramos e instalamos mobiliario para cada tipo de espacio: puestos de trabajo, recepciones, salas de juntas, áreas colaborativas y zonas de bienestar. El mobiliario no es un complemento — es parte del diseño.</p>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Sillas ergonómicas y ejecutivas</li>
+          <li><i class="fa-solid fa-check"></i> Escritorios y estaciones de trabajo configurables</li>
+          <li><i class="fa-solid fa-check"></i> Mesas, muebles de sala y recepción</li>
+          <li><i class="fa-solid fa-check"></i> Sofás y muebles para áreas de bienestar</li>
+          <li><i class="fa-solid fa-check"></i> Instalación profesional incluida</li>
+        </ul>
+        <a href="productos.html#sillas" class="btn btn-primary btn-sm">Ver línea de mobiliario →</a>
+      </div>
+    </div>
+
+    <div class="servicio-detalle reverse">
+      <div class="servicio-detalle__img">
+        <img src="https://images.unsplash.com/photo-1524484485831-a92ffc0de03f?w=900&q=80" alt="Acabados e iluminación">
+      </div>
+      <div>
+        <div class="servicio-detalle__num">04</div>
+        <h3>Acabados arquitectónicos e iluminación</h3>
+        <p>Integramos materiales, revestimientos e iluminación para elevar la calidad estética y funcional de cada espacio. Los acabados e iluminación correctos transforman radicalmente la percepción de un ambiente.</p>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Pisos, paredes y cielos rasos</li>
+          <li><i class="fa-solid fa-check"></i> Divisiones de vidrio y paneles</li>
+          <li><i class="fa-solid fa-check"></i> Iluminación técnica y decorativa LED</li>
+          <li><i class="fa-solid fa-check"></i> Diseño lumínico integrado al proyecto</li>
+          <li><i class="fa-solid fa-check"></i> Especificación de materiales según presupuesto</li>
+        </ul>
+        <a href="productos.html#acabados" class="btn btn-primary btn-sm">Ver productos disponibles →</a>
+      </div>
+    </div>
+
+    <div class="servicio-detalle">
+      <div class="servicio-detalle__img">
+        <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=900&q=80" alt="Gestión de proyectos">
+      </div>
+      <div>
+        <div class="servicio-detalle__num">05</div>
+        <h3>Gestión integral de proyectos</h3>
+        <p>Coordinamos todas las etapas del proyecto: diseño, materiales, obra, proveedores, cronograma y entrega. Nuestra gestión reduce la carga operativa del cliente y garantiza coherencia en la ejecución.</p>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Dirección técnica y arquitectónica</li>
+          <li><i class="fa-solid fa-check"></i> Coordinación de subcontratistas</li>
+          <li><i class="fa-solid fa-check"></i> Control de calidad en cada etapa</li>
+          <li><i class="fa-solid fa-check"></i> Reportes de avance y comunicación abierta</li>
+          <li><i class="fa-solid fa-check"></i> Entrega con acta y garantía</li>
+        </ul>
+        <a href="contacto.html" class="btn btn-primary btn-sm">Hablar sobre mi proyecto →</a>
+      </div>
+    </div>
+
+    <div class="servicio-detalle reverse">
+      <div class="servicio-detalle__img">
+        <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=900&q=80" alt="Mantenimiento de obra">
+      </div>
+      <div>
+        <div class="servicio-detalle__num">06</div>
+        <h3>Mantenimiento de obra terminada</h3>
+        <p>Acompañamos el cuidado del espacio después de la entrega para preservar la funcionalidad, calidad y presentación del proyecto. La relación con el cliente no termina en la entrega — continúa.</p>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Mantenimiento preventivo programado</li>
+          <li><i class="fa-solid fa-check"></i> Atención de garantías de obra</li>
+          <li><i class="fa-solid fa-check"></i> Reparaciones y ajustes menores</li>
+          <li><i class="fa-solid fa-check"></i> Actualización o expansión del espacio</li>
+          <li><i class="fa-solid fa-check"></i> Continuidad en la relación con el cliente</li>
+        </ul>
+        <a href="contacto.html?tipo=mantenimiento" class="btn btn-primary btn-sm">Solicitar plan de mantenimiento →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASOS DE USO -->
+<section class="section section--gray">
+  <div class="container">
+    <div class="section__header">
+      <span class="section__eyebrow">¿Para quién?</span>
+      <h2>Sectores y perfiles que atendemos</h2>
+      <p>Nuestras soluciones se adaptan a empresas, negocios y proyectos con necesidades distintas.</p>
+    </div>
+    <div class="casos-uso">
+      <div class="caso-card">
+        <div class="caso-card__icon"><i class="fa-solid fa-building"></i></div>
+        <h4>Empresas que adecúan oficinas</h4>
+        <p>Gerencias, áreas de compras e infraestructura que necesitan renovar o ampliar sus espacios de trabajo.</p>
+      </div>
+      <div class="caso-card">
+        <div class="caso-card__icon"><i class="fa-solid fa-city"></i></div>
+        <h4>Constructoras e inmobiliarias</h4>
+        <p>Para dotación de oficinas de ventas, centros de negocio y áreas comunes de proyectos inmobiliarios.</p>
+      </div>
+      <div class="caso-card">
+        <div class="caso-card__icon"><i class="fa-solid fa-utensils"></i></div>
+        <h4>Restaurantes y gastronomía</h4>
+        <p>Diseño, construcción y dotación de espacios gastronómicos con identidad visual clara.</p>
+      </div>
+      <div class="caso-card">
+        <div class="caso-card__icon"><i class="fa-solid fa-shop"></i></div>
+        <h4>Locales y negocios comerciales</h4>
+        <p>Espacios de atención al cliente con diseño orientado a la experiencia y la conversión.</p>
+      </div>
+      <div class="caso-card">
+        <div class="caso-card__icon"><i class="fa-solid fa-flask"></i></div>
+        <h4>Empresas del sector salud y ciencia</h4>
+        <p>Espacios funcionales con criterios técnicos especializados para laboratorios, clínicas y centros médicos.</p>
+      </div>
+      <div class="caso-card">
+        <div class="caso-card__icon"><i class="fa-solid fa-house-chimney"></i></div>
+        <h4>Proyectos residenciales premium</h4>
+        <p>Diseño y construcción de espacios residenciales de alto valor con acabados y mobiliario de calidad.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-section__bg">
+    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&q=80" alt="">
+    <div class="cta-section__overlay"></div>
+  </div>
+  <div class="container">
+    <div class="cta-section__inner">
+      <span class="section__eyebrow" style="color:var(--c-teal)">Empieza hoy</span>
+      <h2>Solicita un diagnóstico gratuito de tu espacio</h2>
+      <p>Cuéntanos qué necesitas. Nuestro equipo analiza tu espacio, tu presupuesto y tus necesidades para orientarte hacia la solución más eficiente.</p>
+      <div class="cta-btns">
+        <a href="contacto.html" class="btn btn-primary btn-lg">Solicitar diagnóstico gratuito →</a>
+        <a href="proyectos.html" class="btn btn-ghost btn-lg">Ver proyectos realizados</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="index.html" class="nav__logo" style="margin-bottom:16px;display:inline-flex">
+          <div class="nav__logo-mark">B</div>
+          <div class="nav__logo-text">
+            <span class="nav__logo-name">BÜRO ADC</span>
+            <span class="nav__logo-tagline">Arquitectura · Diseño · Construcción</span>
+          </div>
+        </a>
+        <p class="footer__desc">Firma boutique de arquitectura, diseño y construcción especializada en transformar espacios corporativos y comerciales en Colombia.</p>
+        <div class="footer__social">
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__title">Menú</div>
+        <div class="footer__links">
+          <a href="soluciones.html">Soluciones integrales</a>
+          <a href="productos.html">Todos los productos</a>
+          <a href="proyectos.html">Proyectos</a>
+          <a href="nosotros.html">Sobre BÜRO ADC</a>
+          <a href="contacto.html">Contacto</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__title">Productos</div>
+        <div class="footer__links">
+          <a href="productos.html#acabados">Acabados arquitectónicos</a>
+          <a href="productos.html#iluminacion">Iluminación</a>
+          <a href="productos.html#sillas">Sillas y mobiliario</a>
+          <a href="productos.html#sofas">Sofás y muebles hogar</a>
+          <a href="productos.html#tecnologia">Tecnología</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__title">Contacto</div>
+        <div class="footer__contact-item"><i class="fa-solid fa-location-dot"></i><span>Bogotá, Colombia</span></div>
+        <div class="footer__contact-item"><i class="fa-brands fa-whatsapp"></i><span>+57 300 000 0000</span></div>
+        <div class="footer__contact-item"><i class="fa-solid fa-envelope"></i><span>info@buroadc.com</span></div>
+        <div style="margin-top:16px"><a href="contacto.html" class="btn btn-primary btn-sm">Solicitar asesoría →</a></div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 ADC Arquitectura Diseño y Construcciones S.A.S. — BÜRO ADC.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="wa-float">
+  <span class="wa-float__label">¡Escríbenos!</span>
+  <a href="https://wa.me/573000000000" target="_blank" rel="noopener" class="wa-float__btn" aria-label="WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+</div>
+
+<script>
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 40); }, { passive: true });
+const hamburger = document.getElementById('navHamburger');
+const mobileNav = document.getElementById('navMobile');
+hamburger.addEventListener('click', () => {
+  mobileNav.classList.toggle('open');
+  document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+});
+</script>
+</body>
+</html>
